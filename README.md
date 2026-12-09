@@ -1,5 +1,5 @@
 # Real-time Collaborative Code Editor
-
+[![Live Demo](https://img.shields.io/badge/Live-Demo-brightgreen?logo=vercel)](https://collab-code-editor-coral.vercel.app/)
 ![React](https://img.shields.io/badge/Frontend-React%2019-blue)
 ![TypeScript](https://img.shields.io/badge/Language-TypeScript-3178C6)
 ![Node.js](https://img.shields.io/badge/Backend-Node.js-339933)
@@ -15,7 +15,7 @@
 ![Chat](https://img.shields.io/badge/Feature-In--Editor%20Chat-yellow)
 
 > A Google Docs-style collaborative coding environment — edit code together, live, with multiple users.
-
+🔗 **Live demo:** [collab-code-editor-coral.vercel.app](https://collab-code-editor-coral.vercel.app/)
 ![App screenshot](./screenshots/app.png)
 
 ---
@@ -142,8 +142,9 @@ docker-compose up --build
 
 | Service | Deploy to |
 |---|---|
-| Backend | [Render](https://render.com) / [Railway](https://railway.app) |
-| Frontend | [Vercel](https://vercel.com) / [Netlify](https://netlify.com) |
+| Backend | [Render]|
+| Frontend | [Vercel](https://collab-code-editor-coral.vercel.app/)|
+
 
 **Backend env variables:**
 ```
