@@ -1,7 +1,7 @@
 export const clientId = Math.random().toString(36).slice(2);
 export const username = "user-" + Math.floor(Math.random() * 1000);
 
-export const socket = new WebSocket("ws://localhost:5001");
+export const socket = new WebSocket(import.meta.env.VITE_WS_URL ?? "ws://localhost:5001");
 
 // Sends now if connected, otherwise queues until the socket opens
 export const send = (msg: Record<string, unknown>) => {

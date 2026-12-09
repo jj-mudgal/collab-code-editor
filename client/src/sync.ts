@@ -1,4 +1,4 @@
-import { Operation, applyOperation, transform } from "./ot";
+import { applyOperation, transform, type Operation } from "./ot";
 
 let localOps: Operation[] = [];
 

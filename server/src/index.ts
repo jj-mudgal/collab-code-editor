@@ -6,9 +6,7 @@ import { setupWebSocket } from "./socket";
 const app = express();
 const server = http.createServer(app);
 
-app.use(cors({
-  origin: "*",
-}));
+app.use(cors({ origin: "*" }));
 
 setupWebSocket(server);
 
@@ -16,6 +14,7 @@ app.get("/", (_, res) => {
   res.send("Server running");
 });
 
-server.listen(5001, () => {
-  console.log("Server on port 5001");
+const PORT = Number(process.env.PORT) || 5001;
+server.listen(PORT, () => {
+  console.log(`Server on port ${PORT}`);
 });

@@ -1,14 +1,12 @@
-FROM node:22
-
+FROM node:22-slim AS build
 WORKDIR /app
-
 COPY package*.json ./
 RUN npm install
-
 COPY . .
-
+ARG VITE_WS_URL
+ENV VITE_WS_URL=$VITE_WS_URL
 RUN npm run build
 
-EXPOSE 5173
-
-CMD ["npm", "run", "preview"]
+FROM nginx:alpine
+COPY --from=build /app/dist /usr/share/nginx/html
+EXPOSE 80
