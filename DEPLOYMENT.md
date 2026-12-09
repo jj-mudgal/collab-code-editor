@@ -2,7 +2,7 @@
 
 ## Backend (Render / Railway)
 - Deploy server folder
-- Set PORT=5000
+- Set PORT=5001
 - Enable WebSocket support
 
 ## Frontend (Vercel / Netlify)

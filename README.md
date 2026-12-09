@@ -16,7 +16,7 @@
 
 > A Google Docs-style collaborative coding environment — edit code together, live, with multiple users.
 
-{paste image — screenshot of the full app open in a browser, showing the Monaco editor on the left and the chat panel on the right, ideally with some code typed in and a chat message visible}
+![App screenshot](./screenshots/app.png)
 
 ---
 
@@ -125,7 +125,7 @@ npm run dev
 
 Go to `http://localhost:5173`. Open the same URL in two tabs to test multi-user editing.
 
-{paste image — two browser windows side by side, both showing the editor, with one user typing and the change appearing in the other window}
+![Real-time sync](./screenshots/sync.png)
 
 ### Run with Docker
 
@@ -134,7 +134,7 @@ docker-compose up --build
 ```
 
 - Client: `http://localhost:5173`
-- Server: `http://localhost:5000`
+- Server: `http://localhost:5001`
 
 ---
 
@@ -147,10 +147,10 @@ docker-compose up --build
 
 **Backend env variables:**
 ```
-PORT=5000
+PORT=5001
 ```
 
-**Frontend:** Update the WebSocket URL in `client/src/socket.ts` from `ws://localhost:5000` to your production backend URL.
+**Frontend:** Update the WebSocket URL in `client/src/socket.ts` from `ws://localhost:5001` to your production backend URL.
 
 > (!) Replace `origin: "*"` in the CORS config with your actual frontend domain before deploying.
 
@@ -175,8 +175,8 @@ PORT=5000
 - [x] Cursor tracking
 - [x] OT integration
 - [x] Chat panel
-- [x] Code execution (JS + Python)
-- [x] Version history + diffs
+- [ ] Code execution (JS + Python) [in progress]
+- [ ] Version history + diffs [in progress]
 - [ ] Migrate OT --> Yjs/CRDT for scale
 - [ ] Docker sandbox for code execution
 - [ ] User authentication

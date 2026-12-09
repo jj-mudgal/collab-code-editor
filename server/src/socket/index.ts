@@ -24,7 +24,7 @@ export const setupWebSocket = (server: any) => {
     setupHeartbeat(ws);
     let currentRoom = "";
 
-    ws.on("message", (message) => {
+    ws.on("message", (message: any) => {
       if (isRateLimited(ws)) return;
 
       let data;
@@ -37,11 +37,12 @@ export const setupWebSocket = (server: any) => {
       if (!validateMessage(data)) return;
 
       if (data.type === "join") {
+        if (currentRoom) return;
         currentRoom = data.room;
         joinRoom(currentRoom, ws);
 
         subscribe(currentRoom, (msg) => {
-          ws.send(JSON.stringify(msg));
+          if (ws.readyState === 1) ws.send(JSON.stringify(msg));
         });
 
         emitEvent("request-sync", {}, ws, currentRoom);

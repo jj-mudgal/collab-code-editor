@@ -1,50 +1,62 @@
 import Editor from "@monaco-editor/react";
-import { socket } from "../../socket";
-import { setupCursorManager } from "../../cursorManager";
-import { useState, useCallback } from "react";
-import { debounce } from "../../utils/debounce";
-
-let isRemoteUpdate = false;
+import { useEffect, useRef, useState } from "react";
+import { send, onMessage } from "../../socket";
+import { renderRemoteCursor } from "../../remoteCursor";
 
 const CodeEditor = () => {
-  const [code, setCode] = useState("");
+  const [editor, setEditor] = useState<any>(null);
+  const isRemote = useRef(false);
+  const timer = useRef<number | undefined>(undefined);
 
-  const handleMount = useCallback((editor: any) => {
-    setupCursorManager(editor);
-  }, []);
+  useEffect(() => {
+    if (!editor) return;
 
-  const sendChange = useCallback(
-    debounce((val: string) => {
-      socket.send(
-        JSON.stringify({
-          type: "code-change",
-          code: val,
-        })
-      );
-    }, 300),
-    []
-  );
+    const applyRemote = (code: string) => {
+      if (editor.getValue() === code) return;
+      const pos = editor.getPosition();
+      isRemote.current = true;
+      editor.setValue(code);
+      isRemote.current = false;
+      if (pos) editor.setPosition(pos);
+    };
 
-  const handleChange = useCallback((value: string | undefined) => {
-    if (isRemoteUpdate) {
-      isRemoteUpdate = false;
-      return;
-    }
+    const unsubscribe = onMessage((data) => {
+      if (data.type === "sync" && !data.code) return;
+      if (data.type === "code-change" || data.type === "sync") applyRemote(data.code);
+      if (data.type === "cursor-move") renderRemoteCursor(editor, data.line, data.column);
+    });
 
-    if (value) {
-      setCode(value);
-      sendChange(value);
-    }
-  }, [sendChange]);
+    const cursorSub = editor.onDidChangeCursorPosition((e: any) => {
+      send({ type: "cursor-move", line: e.position.lineNumber, column: e.position.column });
+    });
+
+    send({ type: "request-sync" });
+
+    return () => {
+      unsubscribe();
+      cursorSub.dispose();
+    };
+  }, [editor]);
+
+  const handleChange = (value: string | undefined) => {
+    if (isRemote.current) return;
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(
+      () => send({ type: "code-change", code: value ?? "" }),
+      300
+    );
+  };
 
   return (
-    <Editor
-      height="90vh"
-      defaultLanguage="javascript"
-      defaultValue="// start coding"
-      onMount={handleMount}
-      onChange={handleChange}
-    />
+    <div style={{ flex: 1, minWidth: 0, height: "100%" }}>
+      <Editor
+        height="100%" theme="vs-dark"
+        defaultLanguage="javascript"
+        defaultValue="// start coding"
+        onMount={(ed) => setEditor(ed)}
+        onChange={handleChange}
+      />
+    </div>
   );
 };
 

@@ -16,6 +16,6 @@ app.get("/", (_, res) => {
   res.send("Server running");
 });
 
-server.listen(5000, () => {
-  console.log("Server on port 5000");
+server.listen(5001, () => {
+  console.log("Server on port 5001");
 });
