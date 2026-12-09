@@ -15,6 +15,7 @@
 ![Chat](https://img.shields.io/badge/Feature-In--Editor%20Chat-yellow)
 
 > A Google Docs-style collaborative coding environment — edit code together, live, with multiple users.
+
 🔗 **Live demo:** [collab-code-editor-coral.vercel.app](https://collab-code-editor-coral.vercel.app/)
 ![App screenshot](./screenshots/app.png)
 
